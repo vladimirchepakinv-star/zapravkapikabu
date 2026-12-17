@@ -296,7 +296,7 @@ function openQuests() {
   const html = `<h2>Задания дня</h2><p>Обновляются каждый день. Выполнено всего: ${Game.s.qDone}</p><div class="list">${q.list.map((x, i) => {
     const Q = QUESTS.find(y => y.id === x.id), k = Math.min(1, x.p / x.need);
     return `<div class="qi ${x.claimed ? 'done' : ''}"><div class="tx">${Q.text(x.need)}<div class="pb"><i style="width:${k * 100}%"></i></div></div><button data-q="${i}" ${!x.done || x.claimed ? 'disabled' : ''}>${x.claimed ? '✓' : '+' + fmtShort(x.reward)}</button></div>`;
-  }).join('')}</div><p style="font-size:13px">За 5, 15 и 30 заданий — новая форма.</p>`;
+  }).join('')}</div><p style="font-size:13px">За каждое задание вы получаете деньги, опыт и 15 очков путевого листа.</p>`;
   showCard(html, null, null, null, 'Закрыть');
   document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const r = Game.claimQuest(Game.s.q.list[+b.dataset.q]); if (r) { Snd.buy(); toast('+' + fmt(r)); persist(true); openQuests(); } });
 }
@@ -319,9 +319,9 @@ async function openTop(weekly) {
     let mine = rows.findIndex(r => r.id === id);
     const list = rows.map((r, i) => `<div class="lb ${r.id === id ? 'me' : ''}"><b>${i + 1}</b><span>${esc(r.station)}<small>${esc(r.name || 'игрок')}</small></span>${fmtShort(r.score)}</div>`).join('');
     const extra = mine < 0 && !weekly ? '<div class="lb" style="justify-content:center">…</div>' + meRow(await Online.rank(s.total)) : '';
-    showCard(head + `<div class="list">${list || '<div class="lb">Пока пусто — будьте первым!</div>'}${extra}</div><p style="font-size:12px">${weekly ? 'Топ-30 текущего недельного сезона. Лиги и награды подключаются отдельным этапом.' : 'Общий рейтинг за всё время.'}</p>`, null, null, null, 'Закрыть'); bindTabs();
+    showCard(head + `<div class="list">${list || '<div class="lb">Пока пусто — будьте первым!</div>'}${extra}</div><p style="font-size:12px">${weekly ? 'Топ-30 этой недели. В понедельник начнётся новый сезон.' : 'Общий рейтинг за всё время.'}</p>`, null, null, null, 'Закрыть'); bindTabs();
   } catch (e) {
-    if (card) { showCard(head + `<div class="list">${meRow('')}</div><p style="font-size:13px">${weekly ? 'Недельный рейтинг ещё не настроен в Supabase. Выполните обновлённый leaderboard.sql.' : 'Не удалось загрузить рейтинг. Проверьте интернет.'}</p>`, null, null, null, 'Закрыть'); bindTabs(); }
+    if (card) { showCard(head + `<div class="list">${meRow('')}</div><p style="font-size:13px">Не удалось загрузить рейтинг. Проверьте интернет.</p>`, null, null, null, 'Закрыть'); bindTabs(); }
   }
 }
 // календарь подарков
